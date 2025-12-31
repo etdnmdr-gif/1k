@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой простой сайт</title>
+    <title>Веб-Студия "МойСайт" - Профессиональная разработка</title>
+    <meta name="description" content="Профессиональная веб-разработка, создание адаптивных сайтов и цифровых решений для вашего бизнеса">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -13,17 +14,39 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff6b6b;
+            --dark: #333;
+            --light: #f9f9f9;
+            --gray: #666;
+            --light-gray: #eee;
+        }
+        
         body {
             line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
         }
         
         header {
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
-            padding: 1.5rem 0;
+            padding: 1.2rem 0;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(37, 117, 252, 0.95);
+            backdrop-filter: blur(10px);
         }
         
         .container {
@@ -44,11 +67,18 @@
             font-weight: 700;
             display: flex;
             align-items: center;
+            text-decoration: none;
+            color: white;
         }
         
         .logo i {
             margin-right: 10px;
             font-size: 2rem;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover i {
+            transform: rotate(15deg);
         }
         
         nav ul {
@@ -57,201 +87,451 @@
         }
         
         nav ul li {
-            margin-left: 1.5rem;
+            margin-left: 1.8rem;
+            position: relative;
         }
         
         nav ul li a {
             color: white;
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s;
-            padding: 5px 10px;
+            transition: all 0.3s;
+            padding: 8px 12px;
             border-radius: 4px;
+            display: block;
         }
         
         nav ul li a:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
         }
         
         .hero {
-            padding: 4rem 0;
+            padding: 8rem 0 5rem;
             text-align: center;
-            background-color: white;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="2" fill="%232575fc" opacity="0.1"/></svg>');
             margin-bottom: 2rem;
-            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="%23ffffff"/></svg>') no-repeat;
+            background-size: 100% 100%;
         }
         
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #2575fc;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            animation: fadeInUp 1s ease;
         }
         
         .hero p {
-            font-size: 1.2rem;
-            color: #666;
+            font-size: 1.3rem;
+            color: var(--gray);
             max-width: 800px;
-            margin: 0 auto 1.5rem;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
         }
         
         .btn {
             display: inline-block;
-            background: linear-gradient(to right, #6a11cb, #2575fc);
+            background: linear-gradient(to right, var(--primary), var(--secondary));
             color: white;
-            padding: 0.8rem 1.5rem;
+            padding: 1rem 2.2rem;
             text-decoration: none;
-            border-radius: 30px;
+            border-radius: 50px;
             font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
             margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
         }
         
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.4);
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            margin-left: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
         }
         
         .features {
-            padding: 3rem 0;
+            padding: 5rem 0;
             background-color: white;
             margin-bottom: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
         
         .section-title {
             text-align: center;
-            margin-bottom: 2.5rem;
-            color: #2575fc;
-            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
         }
         
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 2.5rem;
         }
         
         .feature-card {
             background: #f8f9ff;
-            padding: 2rem;
-            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
             text-align: center;
-            transition: transform 0.3s;
+            transition: all 0.4s;
             border: 1px solid #eef2ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
         }
         
         .feature-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(106, 17, 203, 0.15);
         }
         
         .feature-icon {
-            font-size: 2.5rem;
-            color: #6a11cb;
-            margin-bottom: 1rem;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
         }
         
         .feature-card h3 {
             margin-bottom: 1rem;
-            color: #333;
+            color: var(--dark);
+            font-size: 1.5rem;
         }
         
         .content {
-            padding: 3rem 0;
+            padding: 5rem 0;
+            background: #f5f7ff;
         }
         
         .content h2 {
-            margin-bottom: 1.5rem;
-            color: #2575fc;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            font-size: 2.2rem;
         }
         
         .content p {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
         }
         
         footer {
-            background-color: #333;
+            background-color: var(--dark);
             color: white;
-            padding: 2.5rem 0;
+            padding: 3rem 0 0;
             margin-top: 3rem;
         }
         
         .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        
-        .footer-section {
-            flex: 1;
-            min-width: 250px;
-            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
         }
         
         .footer-section h3 {
-            margin-bottom: 1rem;
-            color: #6a11cb;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.3rem;
         }
         
         .footer-section p, .footer-section a {
             color: #bbb;
             text-decoration: none;
-            margin-bottom: 0.5rem;
-            display: block;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        
+        .footer-section i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--primary);
         }
         
         .footer-section a:hover {
-            color: #6a11cb;
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
         }
         
         .copyright {
             text-align: center;
-            padding-top: 1.5rem;
+            padding: 1.5rem;
             border-top: 1px solid #444;
-            margin-top: 1.5rem;
+            margin-top: 2rem;
             color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
         }
         
         @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
+            .menu-toggle {
+                display: block;
             }
             
             nav ul {
-                margin-top: 1rem;
-                justify-content: center;
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(37, 117, 252, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                left: 0;
             }
             
             nav ul li {
-                margin: 0 0.5rem;
+                margin: 1rem 0;
+            }
+            
+            .hero {
+                padding: 7rem 0 4rem;
             }
             
             .hero h1 {
                 font-size: 2rem;
             }
             
-            .footer-content {
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn-container {
+                display: flex;
                 flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+            }
+            
+            .feature-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
             }
         }
     </style>
 </head>
 <body>
     <!-- Шапка сайта -->
-    <header>
+    <header id="main-header">
         <div class="container">
             <div class="header-content">
-                <div class="logo">
-                    <i class="fas fa-globe"></i>
-                    МойСайт
-                </div>
+                <a href="#home" class="logo">
+                    <i class="fas fa-code"></i>
+                    ВебСтудия
+                </a>
+                
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
                 <nav>
-                    <ul>
-                        <li><a href="#home">Главная</a></li>
-                        <li><a href="#features">Возможности</a></li>
-                        <li><a href="#about">О нас</a></li>
-                        <li><a href="#contact">Контакты</a></li>
+                    <ul id="nav-menu">
+                        <li><a href="#home" class="nav-link active">Главная</a></li>
+                        <li><a href="#features" class="nav-link">Услуги</a></li>
+                        <li><a href="#about" class="nav-link">О нас</a></li>
+                        <li><a href="#contact" class="nav-link">Контакты</a></li>
                     </ul>
                 </nav>
             </div>
@@ -262,36 +542,60 @@
     <main>
         <section id="home" class="hero">
             <div class="container">
-                <h1>Добро пожаловать на мой простой сайт</h1>
-                <p>Это пример современного сайта, созданного с использованием HTML и CSS. Здесь вы найдете информацию о наших услугах и возможностях.</p>
-                <a href="#features" class="btn">Узнать больше</a>
+                <h1>Профессиональная веб-разработка</h1>
+                <p>Создаем современные и высокопроизводительные сайты, которые работают на результат вашего бизнеса. От идеи до реализации - все под ключ.</p>
+                <div class="btn-container">
+                    <a href="#contact" class="btn">Начать проект</a>
+                    <a href="#features" class="btn btn-secondary">Наши услуги</a>
+                </div>
             </div>
         </section>
 
         <section id="features" class="features">
             <div class="container">
-                <h2 class="section-title">Наши возможности</h2>
+                <h2 class="section-title">Наши услуги</h2>
                 <div class="features-grid">
                     <div class="feature-card">
                         <div class="feature-icon">
                             <i class="fas fa-laptop-code"></i>
                         </div>
                         <h3>Веб-разработка</h3>
-                        <p>Создание современных и адаптивных веб-сайтов с использованием передовых технологий.</p>
+                        <p>Полный цикл создания сайтов: от прототипирования до запуска. Используем современные технологии и фреймворки.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon">
                             <i class="fas fa-mobile-alt"></i>
                         </div>
                         <h3>Адаптивный дизайн</h3>
-                        <p>Наши сайты прекрасно выглядят на любых устройствах: от смартфонов до настольных компьютеров.</p>
+                        <p>Сайты, которые идеально выглядят на всех устройствах. Mobile-first подход и тщательное тестирование.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon">
                             <i class="fas fa-rocket"></i>
                         </div>
-                        <h3>Высокая скорость</h3>
-                        <p>Оптимизированные сайты, которые загружаются быстро и обеспечивают отличный пользовательский опыт.</p>
+                        <h3>Оптимизация</h3>
+                        <p>Максимальная скорость загрузки, SEO-оптимизация и высокая производительность для лучшего пользовательского опыта.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Интернет-магазины</h3>
+                        <p>Разработка мощных e-commerce решений с интеграцией платежных систем и CRM.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Поддержка</h3>
+                        <p>Постоянное сопровождение, обновление и техническая поддержка вашего сайта после запуска.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Аналитика</h3>
+                        <p>Внедрение систем аналитики, отслеживание метрик и помощь в интерпретации данных для роста бизнеса.</p>
                     </div>
                 </div>
             </div>
@@ -300,9 +604,28 @@
         <section id="about" class="content">
             <div class="container">
                 <h2>О нашей компании</h2>
-                <p>Мы - команда профессионалов, занимающаяся созданием современных и качественных веб-сайтов. Наша цель - помочь вашему бизнесу выделиться в интернете с помощью уникальных дизайнерских решений и функциональных возможностей.</p>
-                <p>С 2010 года мы разработали более 200 успешных проектов для клиентов из различных сфер бизнеса. Мы постоянно совершенствуем наши навыки и следим за новыми трендами в веб-разработке.</p>
-                <p>Наши принципы: качество, надежность, внимание к деталям и индивидуальный подход к каждому клиенту.</p>
+                <p>Мы - команда профессиональных разработчиков и дизайнеров, объединенных страстью к созданию цифровых продуктов, которые действительно работают. Наш опыт в веб-разработке превышает 10 лет.</p>
+                <p>С 2013 года мы реализовали более 250 успешных проектов для клиентов из различных отраслей: от стартапов до крупных корпораций. Мы гордимся тем, что 80% наших клиентов обращаются к нам повторно.</p>
+                <p>Наша философия: создавать не просто сайты, а эффективные инструменты для развития бизнеса. Мы уделяем внимание каждой детали, от пользовательского опыта до технической реализации.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="250">0</div>
+                        <p>Завершенных проектов</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="10">0</div>
+                        <p>Лет опыта</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="50">0</div>
+                        <p>Специалистов</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="99">0</div>
+                        <p>% довольных клиентов</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -313,33 +636,43 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>Контакты</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Примерная, 123</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Тверская, 15</p>
                     <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
-                    <p><i class="fas fa-envelope"></i> info@mysite.ru</p>
+                    <p><i class="fas fa-envelope"></i> info@webstudio.ru</p>
+                    <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</p>
                 </div>
                 <div class="footer-section">
-                    <h3>Быстрые ссылки</h3>
-                    <a href="#home">Главная</a>
-                    <a href="#features">Возможности</a>
-                    <a href="#about">О нас</a>
-                    <a href="#contact">Контакты</a>
+                    <h3>Навигация</h3>
+                    <a href="#home"><i class="fas fa-chevron-right"></i> Главная</a>
+                    <a href="#features"><i class="fas fa-chevron-right"></i> Услуги</a>
+                    <a href="#about"><i class="fas fa-chevron-right"></i> О нас</a>
+                    <a href="#contact"><i class="fas fa-chevron-right"></i> Контакты</a>
                 </div>
                 <div class="footer-section">
                     <h3>Социальные сети</h3>
-                    <a href="#"><i class="fab fa-vk"></i> ВКонтакте</a>
-                    <a href="#"><i class="fab fa-telegram"></i> Telegram</a>
-                    <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                    <p style="margin-top: 1.5rem;">Подпишитесь на наши обновления</p>
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2023 Мой простой сайт. Все права защищены.</p>
+                <p>&copy; 2023 Веб-Студия. Все права защищены.</p>
+                <p style="margin-top: 0.5rem;">Разработано с <i class="fas fa-heart" style="color: var(--accent);"></i> для вашего бизнеса</p>
             </div>
         </div>
     </footer>
 
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <script>
-        // Плавная прокрутка к якорям
-        document.querySelectorAll('nav a, .btn').forEach(anchor => {
+        // Плавная прокрутка и активная навигация
+        document.querySelectorAll('.nav-link, .btn').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 
@@ -347,22 +680,122 @@
                 if(targetId.startsWith('#')) {
                     const targetElement = document.querySelector(targetId);
                     if(targetElement) {
+                        // Обновляем активную ссылку
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // Прокрутка
                         window.scrollTo({
                             top: targetElement.offsetTop - 80,
                             behavior: 'smooth'
                         });
+                        
+                        // Закрываем мобильное меню
+                        document.getElementById('nav-menu').classList.remove('active');
                     }
                 }
             });
         });
         
-        // Изменение цвета шапки при прокрутке
+        // Изменение шапки при прокрутке
+        const header = document.getElementById('main-header');
+        const backToTopBtn = document.getElementById('backToTop');
+        
         window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
+            // Эффект для шапки
             if (window.scrollY > 100) {
-                header.style.backgroundColor = 'rgba(37, 117, 252, 0.95)';
+                header.classList.add('scrolled');
             } else {
-                header.style.backgroundColor = '';
+                header.classList.remove('scrolled');
+            }
+            
+            // Кнопка "Наверх"
+            if (window.scrollY > 500) {
+                backToTopBtn.style.display = 'flex';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+            
+            // Активная секция в навигации
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Кнопка "Наверх"
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Мобильное меню
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Анимация статистики
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const current = parseInt(element.innerText);
+            const increment = target > current ? 1 : -1;
+            const speed = Math.min(50, Math.floor(2000 / target));
+            
+            if (current !== target) {
+                element.innerText = current + increment;
+                setTimeout(() => animateCounter(element), speed);
+            } else {
+                element.innerText = target + (element.getAttribute('data-count') === '99' ? '%' : '+');
+            }
+        }
+        
+        // Запуск анимации статистики при скролле
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        function checkStats() {
+            statNumbers.forEach(stat => {
+                const position = stat.getBoundingClientRect().top;
+                if (position < window.innerHeight - 50) {
+                    if (!stat.classList.contains('animated')) {
+                        stat.classList.add('animated');
+                        animateCounter(stat);
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkStats);
+        window.addEventListener('load', checkStats);
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Устанавливаем текущий год в футере
+            const yearSpan = document.querySelector('.copyright p');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2023', new Date().getFullYear());
             }
         });
     </script>
